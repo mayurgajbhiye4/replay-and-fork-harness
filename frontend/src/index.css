@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: #faf9f5;
+    color: #111111;
+  }
+}
+
+@layer components {
+  .brutal-card {
+    @apply bg-paper border-2 border-ink rounded-xl shadow-brutal;
+  }
+
+  .brutal-card-sm {
+    @apply bg-paper border-2 border-ink rounded-xl shadow-brutal-sm;
+  }
+
+  .brutal-btn {
+    @apply inline-flex items-center justify-center gap-1.5 border-2 border-ink rounded-lg font-bold tracking-tight
+      shadow-brutal-sm transition-transform duration-100
+      hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal
+      active:translate-x-[2px] active:translate-y-[2px] active:shadow-none
+      disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-brutal-sm;
+  }
+
+  .brutal-pill {
+    @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-tight;
+  }
+
+  .timeline-dotted-canvas {
+    background-color: #fdfdfb;
+    background-image: radial-gradient(#d8d4c8 1.15px, transparent 1.15px);
+    background-size: 16px 16px;
+  }
+
+  .hazard-stripe-frame {
+    background-image: repeating-linear-gradient(
+      135deg,
+      #ea580c 0px,
+      #ea580c 6px,
+      #dc2626 6px,
+      #dc2626 12px
+    );
+  }
+}
+
+/* Subtle slim scrollbars only inside overflowing sub-panes */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 17, 17, 0.5);
+}
